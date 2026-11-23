@@ -86,6 +86,98 @@ async function initStarshipTimer() {
 
 initStarshipTimer();
 
+// Unfolds the stats tables (accordion-style) the first time they scroll into view
+function initStatsReveal() {
+  const stats = document.querySelector('.starship-stats');
+
+  if (!stats || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  stats.classList.add('stats-animate');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        stats.classList.add('is-visible');
+        observer.disconnect();
+
+        // Only follow along when scrolling down into the stats (not when
+        // coming back up from below, or during the launch-to-top flight)
+        const launchButton = document.querySelector('.launch-to-top');
+        const isLaunching = launchButton?.classList.contains('is-departing');
+
+        if (entry.boundingClientRect.top > 0 && !isLaunching) {
+          followStatsUnfold(stats);
+        }
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+
+  observer.observe(stats);
+}
+
+// Scrolls the page along with the unfolding tables so the growing bottom edge
+// stays on screen, stopping once the stats section reaches the top.
+function followStatsUnfold(stats) {
+  const ANIMATION_TIME = 2000; // a little longer than the CSS unfold sequence
+  const TOP_OFFSET = 24;       // gap left above the stats once fully scrolled
+  const BOTTOM_MARGIN = 32;    // space kept below the growing bottom edge
+
+  let cancelled = false;
+  const cancel = () => { cancelled = true; };
+  const userInputEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+
+  // Any input from the user takes over immediately
+  userInputEvents.forEach((type) => window.addEventListener(type, cancel, { once: true, passive: true }));
+
+  const cleanUp = () => {
+    userInputEvents.forEach((type) => window.removeEventListener(type, cancel));
+  };
+
+  const startTime = performance.now();
+  let lastTime = startTime;
+  const startY = window.scrollY;
+  let currentY = startY;
+
+  const step = (now) => {
+    if (cancelled) {
+      cleanUp();
+      return;
+    }
+
+    const rect = stats.getBoundingClientRect();
+    const statsTop = rect.top + window.scrollY;
+    const statsBottom = rect.bottom + window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+    // Follow the bottom edge, but never past the top of the section or the page
+    const followBottom = statsBottom - window.innerHeight + BOTTOM_MARGIN;
+    const target = Math.max(startY, Math.min(followBottom, statsTop - TOP_OFFSET, maxScroll));
+
+    // Ease toward the target so the motion stays smooth
+    const dt = now - lastTime;
+    lastTime = now;
+    currentY += (target - currentY) * (1 - Math.exp(-dt / 120));
+
+    window.scrollTo({ top: currentY, behavior: 'instant' });
+
+    if (now - startTime < ANIMATION_TIME || Math.abs(target - currentY) > 1) {
+      window.requestAnimationFrame(step);
+    } else {
+      cleanUp();
+    }
+  };
+
+  window.requestAnimationFrame(step);
+}
+
+initStatsReveal();
+
 const launchToTop = document.querySelector('.launch-to-top');
 
 if (launchToTop) {

@@ -14,6 +14,23 @@
   margin: 6px 0 0;
 }
 
+.photo-credits {
+  max-width: 520px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.photo-credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.photo-credits a:hover,
+.photo-credits a:focus-visible {
+  color: #ffffff;
+}
+
 .launch-to-top {
   position: fixed;
   left: 50%;
@@ -370,6 +387,10 @@
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .photo-credits {
+    text-align: left;
   }
 }
 

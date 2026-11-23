@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Contact | Starship Program</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact the Starship program fan site for questions, feedback, and general inquiries.">
+  <meta name="author" content="Hadden Orme">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+  <main class="container">
+    <header id="header" class="primary">
+      <nav class="primary">
+        <div class="nav-brand">
+          <h1>SPACEX</h1>
+          <p>NASA Artemis Partner and Commercial Launch Provider</p>
+        </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="title contact-hero">
+        <h1>Contact</h1>
+        <p>Questions, feedback, and mission inquiries</p>
+      </div>
+    </header>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <p class="contact-intro" id="contact-heading">Have a question about the Starship program or feedback about this site? Send a message using the form below or reach out through the contact details provided.</p>
+      <p class="contact-intro"><strong>Disclaimer:</strong> This is a fan site and not affiliated with SpaceX or any official organization.</p>
+
+      <div class="contact-grid">
+        <article class="contact-card" aria-labelledby="get-in-touch-heading">
+          <h2 id="get-in-touch-heading">Get in Touch</h2>
+          <ul class="contact-details">
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:info@starship-program.example">info@starship-program.example</a>
+            </li>
+            <li>
+              <strong>Media &amp; Press</strong>
+              <a href="mailto:media@starship-program.example">media@starship-program.example</a>
+            </li>
+            <li>
+              <strong>Location</strong>
+              Starbase, Boca Chica, Texas
+            </li>
+            <li>
+              <strong>Response Time</strong>
+              We typically respond within 2&ndash;3 business days.
+            </li>
+          </ul>
+        </article>
+
+        <article class="contact-card" aria-labelledby="send-message-heading">
+          <h2 id="send-message-heading">Send a Message</h2>
+          <form class="contact-form" action="mailto:thisemaildoesnotexist@example.com" method="post" enctype="text/plain">
+            <div class="form-field">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="contact-submit">Send Message</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Starship Project</strong>
+            <p>Built for CS 11003 Final Project</p>
+            <p>&copy; 2026 Hadden Orme. Site text and code all rights reserved; photos are licensed separately.</p>
+            <p>Not affiliated with SpaceX or any organization.</p>
+        </div>
+        <div class="photo-credits">
+            <strong>Photo Credits</strong>
+            <p>"<a href="https://www.flickr.com/photos/spacex/52822624215/">Starship Test Flight Mission</a>" by <a href="https://www.flickr.com/photos/spacex/">Official SpaceX Photos</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>. Cropped for use as the page background.</p>
+        </div>
+    </footer>
+
+    <button class="launch-to-top" type="button" aria-label="Launch back to top">
+        <span class="launch-scene" aria-hidden="true">
+            <span class="launch-pad">
+                <img class="mechazilla-image" src="assets/img/mechazilla-tower.png" alt="" />
+                <img class="mechazilla-extender" src="assets/img/mechazilla-extender.png" alt="" />
+                <img class="mechazilla-image mechazilla-arms" src="assets/img/mechazilla-arms.png" alt="" />
+                <img class="deluge-mount" src="assets/img/water-deluge-system-mount.png" alt="" />
+            </span>
+            <span class="launch-vehicle launch-starship">
+                <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
+                <img class="starship-image" src="assets/img/starship-stacked.png" alt="" />
+            </span>
+            <span class="launch-vehicle landing-booster">
+                <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
+                <img class="starship-image" src="assets/img/superheavy.png" alt="" />
+            </span>
+            <span class="launch-vehicle landing-ship">
+                <span class="reentry-glow"></span>
+                <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
+                <img class="starship-image" src="assets/img/starship.png" alt="" />
+            </span>
+            <span class="launch-ground"></span>
+            <span class="pad-effects"></span>
+        </span>
+    </button>
+
+    <div class="launch-sky" aria-hidden="true">
+        <div class="cloud-deck cloud-deck-back"></div>
+        <div class="cloud-deck cloud-deck-front"></div>
+        <div class="cloud-glow"></div>
+    </div>
+  </main>
+  <div class="launch-sky cloud-deck cloud-deck-back" aria-hidden="true"></div>
+  <div class="launch-sky cloud-deck cloud-deck-front" aria-hidden="true"></div>
+  <script src="./assets/js/code.js"></script>
+</body>
+
+</html>
