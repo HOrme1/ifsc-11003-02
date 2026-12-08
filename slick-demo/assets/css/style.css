@@ -1,0 +1,50 @@
+body{
+    background-color:darkgray;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    margin:0;
+}
+
+img{
+    max-width:100%;
+}
+
+.container{
+    margin:0 auto;
+    width:70vw;
+    /* Set Max Content Width */
+    max-width:700px;
+}
+
+.container:hover{
+    border: 200px inset rgba(255, 102, 0, 1);
+    scale: 2;
+    transition: scale 0.3s ease-in-out;
+    transition: border 0.3s ease-in-out;
+}
+
+/* Customize Previous/Next/Dots/Autoplay */
+
+.slick-autoplay-toggle-button,
+.slick-prev .slick-prev-icon, .slick-next .slick-next-icon,
+.slick-dots li button .slick-dot-icon,
+.slick-dots li.slick-active button .slick-dot-icon {
+  color: white;
+  scale: 30;
+  /*Why? Because why not?*/
+}
+
+/* Customize Previous/Next/Dots/Autoplay - Active State */
+
+.slick-next:focus .slick-next-icon,
+.slick-next:focus .slick-prev-icon,
+.slick-prev:focus .slick-next-icon,
+.slick-prev:focus .slick-prev-icon,
+.slick-dots li button:focus .slick-dot-icon:before,
+.slick-dots li.slick-active button:focus .slick-dot-icon,
+.slick-autoplay-toggle-button:focus 
+{
+    color:rgb(255, 145, 0);
+}

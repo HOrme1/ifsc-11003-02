@@ -1,0 +1,45 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slick Demo</title>
+  <meta name="description" content="Slick Demo">
+  <meta name="author" content="">
+<!-- Add to head before local style sheet -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/slick.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/accessible-slick-theme.min.css">
+  
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+<!-- Content -->
+<h1>Accessible Slick Demo</h1>
+<p>My goal with this was to make the most worst page I could make</p>
+<div class="fade container">
+  <div><img src="assets/img/1.jpg" alt="stars"></div>
+  <div><img src="assets/img/2.jpg" alt="stars"></div>
+  <div><img src="assets/img/3.jpg" alt="stars"></div>
+  <div><img src="assets/img/4.jpg" alt="stars"></div>
+</div>
+
+
+<dialog id="myDialog">
+  <p>Warning images go BRRRRRRRR</p>
+  <button id="startCarouselButton" type="button">I understand</button>
+</dialog>
+
+<script>
+  const myDialog = document.getElementById('myDialog');
+  myDialog.showModal();
+</script>
+<!-- Add before closing body tag before local JS -->
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@accessible360/accessible-slick@1.0.1/slick/slick.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.21.0/prism.min.js"></script>
+<script src="assets/js/scripts.js"></script>
+</body>
+</html>
