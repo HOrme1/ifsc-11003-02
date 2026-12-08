@@ -8,35 +8,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <link href="../assets/css/utility.css" rel="stylesheet" />
+    <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <nav class="primary">
         <div class="nav-brand">
-            <h1>CS 11003 Final Project by Hadden Orme</h1>
+            <p class="site-title">CS 11003 Final Project by Hadden Orme</p>
             <p>Not affiliated with SpaceX or any organization; made exclusively for educational purposes.</p>
         </div>
-        <section id="launch-timer-section" class="timer-card">
-            <h3 id="timer-title">Starship Mission Clock</h3>
-            <div id="timer-display" aria-live="polite">Loading timer...</div>
-        </section>
+        <div id="launch-timer-section" class="timer-card">
+            <p id="timer-title">Starship Mission Clock</p>
+            <div id="timer-display" role="timer">Loading timer...</div>
+        </div>
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="history.html" aria-current="page">History</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="https://www.youtube.com/@SpaceX">SpaceX YouTube</a></li>
-            <li><a href="https://www.spacex.com/vehicles/starship">Official Page</a></li>
+            <li><a href="https://www.spacex.com/vehicles/starship">SpaceX Starship Page</a></li>
         </ul>
     </nav>
-    <main>
+    <main id="main-content">
         <div class="title page-hero">
-            <h1>History</h1>
-            <p>From a Mars concept to orbit</p>
+            <div class="title-panel">
+                <h1>History</h1>
+                <p>From a Mars concept to orbit</p>
+            </div>
         </div>
 
-        <section class="history-section" aria-label="Starship program timeline">
+        <div class="history-section">
             <p class="history-intro">Starship went through several names, materials, and dozens of prototypes before it reached orbit. This timeline follows the program from the first public concept to the most recent flights.</p>
 
             <section class="history-era">
@@ -174,7 +176,7 @@
             </section>
 
             <p class="history-note">Timeline current as of December 2026. Have a question about any of this? Check the <a href="faq.html">FAQ</a>.</p>
-        </section>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -183,6 +185,8 @@
             <p>Built for CS 11003 Final Project</p>
             <p>&copy; 2026 Hadden Orme. Site text and code all rights reserved; photos are licensed separately.</p>
             <p>Not affiliated with SpaceX or any organization.</p>
+            <p>This website was created as a student project for educational purposes. NASA is not affiliated with or endorsing this work.</p>
+            <p>Email: <a href="mailto:info@starship-program.example">info@starship-program.example</a></p>
         </div>
         <div class="photo-credits">
             <strong>Photo Credits</strong>
@@ -193,23 +197,23 @@
     <button class="launch-to-top" type="button" aria-label="Launch back to top">
         <span class="launch-scene" aria-hidden="true">
             <span class="launch-pad">
-                <img class="mechazilla-image" src="assets/img/mechazilla-tower.png" alt="" />
-                <img class="mechazilla-extender" src="assets/img/mechazilla-extender.png" alt="" />
-                <img class="mechazilla-image mechazilla-arms" src="assets/img/mechazilla-arms.png" alt="" />
-                <img class="deluge-mount" src="assets/img/water-deluge-system-mount.png" alt="" />
+                <img class="mechazilla-image" src="assets/img/mechazilla-tower.png" alt="">
+                <img class="mechazilla-extender" src="assets/img/mechazilla-extender.png" alt="">
+                <img class="mechazilla-image mechazilla-arms" src="assets/img/mechazilla-arms.png" alt="">
+                <img class="deluge-mount" src="assets/img/water-deluge-system-mount.png" alt="">
             </span>
             <span class="launch-vehicle launch-starship">
                 <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
-                <img class="starship-image" src="assets/img/starship-stacked.png" alt="" />
+                <img class="starship-image" src="assets/img/starship-stacked.png" alt="">
             </span>
             <span class="launch-vehicle landing-booster">
                 <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
-                <img class="starship-image" src="assets/img/superheavy.png" alt="" />
+                <img class="starship-image" src="assets/img/superheavy.png" alt="">
             </span>
             <span class="launch-vehicle landing-ship">
                 <span class="reentry-glow"></span>
                 <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
-                <img class="starship-image" src="assets/img/starship.png" alt="" />
+                <img class="starship-image" src="assets/img/starship.png" alt="">
             </span>
             <span class="launch-ground"></span>
             <span class="pad-effects"></span>

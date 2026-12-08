@@ -1,8 +1,8 @@
 .site-footer {
   min-height: 140px;
   padding: 32px;
-  border-top: 3px solid #ffffff;
-  background: #131313;
+  border-top: 3px solid var(--color-white);
+  background: var(--color-bg);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -20,15 +20,16 @@
   line-height: 1.5;
 }
 
-.photo-credits a {
+/* All footer links (email and photo credits) match the footer text */
+.site-footer a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.photo-credits a:hover,
-.photo-credits a:focus-visible {
-  color: #ffffff;
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-white);
 }
 
 .launch-to-top {
@@ -41,22 +42,27 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #ffffff;
+  color: var(--color-white);
   cursor: pointer;
   opacity: 0;
   transform: translateX(-50%);
   pointer-events: none;
-  transition: opacity 180ms ease;
+  /* visibility: hidden also removes the hidden button from the Tab order;
+     it switches only after the fade-out finishes */
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 0s linear 180ms;
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.8));
 }
 
 .launch-to-top.is-visible {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition: opacity 180ms ease, visibility 0s linear 0s;
 }
 
 .launch-to-top:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--color-white);
   outline-offset: 6px;
 }
 
@@ -242,7 +248,7 @@
   margin-left: -21%;
   border-radius: 50% 50% 50% 50% / 12% 12% 88% 88%;
   background:
-    radial-gradient(ellipse 50% 42% at 50% 50%, #ffffff 0 38%, rgba(255, 244, 214, 0) 78%) 0 1px / 100% 8px repeat-y,
+    radial-gradient(ellipse 50% 42% at 50% 50%, var(--color-white) 0 38%, rgba(255, 244, 214, 0) 78%) 0 1px / 100% 8px repeat-y,
     linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 233, 180, 0.45) 55%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
   mask-image: linear-gradient(to bottom, #000 45%, transparent);
@@ -396,6 +402,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .launch-to-top,
+  .launch-to-top.is-visible,
   .flame-glow,
   .flame-plume,
   .flame-core,

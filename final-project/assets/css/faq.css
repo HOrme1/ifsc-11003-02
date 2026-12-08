@@ -1,15 +1,17 @@
 /* ---------- FAQ page ---------- */
-/* Uses the original click-to-open accordion animation from the stats section */
+/* Uses the original click-to-open accordion animation from the stats section.
+   Progressive enhancement: every answer stays visible until code.js adds
+   .faq-enhanced, so the page still works without JavaScript. */
 
 .faq-section {
   width: min(900px, calc(100% - 32px));
   margin: 32px auto 64px;
-  font-family: "Science Gothic", sans-serif;
+  font-family: var(--font-display);
 }
 
 .faq-intro {
   margin: 0 0 32px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-body);
   font-size: 1.1rem;
   font-weight: 300;
   line-height: 1.7;
@@ -34,29 +36,37 @@
   gap: 16px;
   padding: 8px 4px;
   border: 0;
-  border-bottom: 1px solid #ffffff;
+  border-bottom: 1px solid var(--color-white);
   background: transparent;
-  color: #ffffff;
+  color: var(--color-white);
   font: inherit;
   text-align: left;
-  cursor: pointer;
   transition: background-color 0.3s, color 0.3s, padding 0.3s;
 }
 
-.faq-toggle:hover,
+.faq-enhanced .faq-toggle {
+  cursor: pointer;
+}
+
+.faq-enhanced .faq-toggle:hover,
 .faq-toggle:focus-visible {
-  background: #ffffff;
-  color: #131313;
+  background: var(--color-white);
+  color: var(--color-bg);
   padding-left: 12px;
   outline: none;
 }
 
-/* Plus icon that rotates into a minus when open */
+/* Plus icon that rotates into a minus when open (only shown once JavaScript runs) */
 .faq-icon {
+  display: none;
   position: relative;
   flex: none;
   width: 16px;
   height: 16px;
+}
+
+.faq-enhanced .faq-icon {
+  display: block;
 }
 
 .faq-icon::before,
@@ -69,7 +79,6 @@
   height: 2px;
   margin-top: -1px;
   background: currentColor;
-  transition: transform 0.4s ease;
 }
 
 .faq-icon::after {
@@ -81,14 +90,9 @@
   transform: rotate(180deg);
 }
 
-/* Height animation: grid rows transition from 0fr to 1fr */
+/* Height animation: grid rows move between 0fr (closed) and 1fr (open) */
 .faq-panel {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.faq-item.is-open .faq-panel {
   grid-template-rows: 1fr;
 }
 
@@ -97,9 +101,15 @@
   overflow: hidden;
 }
 
+/* Closed answers are also hidden from keyboard focus and screen readers */
+.faq-enhanced .faq-item:not(.is-open) .faq-panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
 .faq-answer {
   padding: 16px 4px 4px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   line-height: 1.7;
 }
@@ -113,34 +123,41 @@
 }
 
 .faq-answer a {
-  color: #ffffff;
+  color: var(--color-white);
   text-underline-offset: 2px;
 }
 
-/* Paragraphs slide in one after another when an answer opens */
-.faq-answer > * {
+.faq-enhanced .faq-item:not(.is-open) .faq-answer > * {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+/* ---------- Animation ---------- */
+/* code.js adds .faq-animated right after the page first appears (and not at all
+   when reduced motion is on), so nothing animates while the page loads. */
+
+.faq-animated .faq-panel {
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s;
+}
+
+/* When closing, the panel stays visible until it has finished folding shut */
+.faq-animated .faq-item:not(.is-open) .faq-panel {
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.5s;
+}
+
+/* Paragraphs slide in one after another when an answer opens */
+.faq-animated .faq-answer > * {
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.faq-item.is-open .faq-answer > * {
-  opacity: 1;
-  transform: none;
-}
+.faq-animated .faq-item.is-open .faq-answer > :nth-child(1) { transition-delay: 0.10s; }
+.faq-animated .faq-item.is-open .faq-answer > :nth-child(2) { transition-delay: 0.16s; }
+.faq-animated .faq-item.is-open .faq-answer > :nth-child(3) { transition-delay: 0.22s; }
+.faq-animated .faq-item.is-open .faq-answer > :nth-child(4) { transition-delay: 0.28s; }
 
-.faq-item.is-open .faq-answer > :nth-child(1) { transition-delay: 0.10s; }
-.faq-item.is-open .faq-answer > :nth-child(2) { transition-delay: 0.16s; }
-.faq-item.is-open .faq-answer > :nth-child(3) { transition-delay: 0.22s; }
-.faq-item.is-open .faq-answer > :nth-child(4) { transition-delay: 0.28s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .faq-panel,
-  .faq-answer > *,
-  .faq-icon::before,
-  .faq-icon::after {
-    transition: none;
-  }
+.faq-animated .faq-icon::before,
+.faq-animated .faq-icon::after {
+  transition: transform 0.4s ease;
 }
 
 @media (max-width: 700px) {

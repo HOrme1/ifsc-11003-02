@@ -1,7 +1,24 @@
+/* ---------- Design system ---------- */
+/* The site's colors and fonts, defined once. Every other stylesheet uses these. */
+:root {
+  --color-bg: #131313;
+  --color-surface: #1d1d1e;
+  --color-surface-raised: #262627;
+  --color-text: #f3f4f6;
+  --color-text-muted: #d1d5db;
+  --color-white: #ffffff;
+  --color-border: #374151;
+  --color-border-strong: #6b7280;
+  --color-accent: #60a5fa;
+
+  --font-body: "Space Grotesk", sans-serif;
+  --font-display: "Science Gothic", sans-serif;
+}
+
 body {
-  background-color: #131313;
-  color: #f3f4f6;
-  font-family: "Space Grotesk", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
   font-optical-sizing: auto;
   font-weight: 100;
   font-style: normal;
@@ -13,4 +30,30 @@ body {
 
 h1 {
   text-align: center;
+}
+
+/* ---------- Keyboard accessibility ---------- */
+
+/* Visible focus ring on every link and control (components can override it) */
+:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* "Skip to main content" link: sits above the page until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: var(--color-white);
+  color: var(--color-bg);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(16px);
 }

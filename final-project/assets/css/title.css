@@ -1,9 +1,9 @@
 .title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
-  color: #f3f4f6;
+  color: var(--color-text);
   text-align: center;
-  background-image: url("../img/Starship-ready.jpg");
+  background-image: url("../img/starship-launch-pad.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -18,11 +18,11 @@
 .title h1 {
   font-size: 4.5rem;
   margin: 0 0 12px;
-  border-bottom: 4px solid #ffffff;
+  border-bottom: 4px solid var(--color-white);
 }
 
 .title p {
-  font-family: "Science Gothic", sans-serif;
+  font-family: var(--font-display);
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -34,7 +34,31 @@
   margin: 0;
 }
 
-/* Shorter banner used on the History and FAQ pages */
+/* Frosted-glass panel behind the title and tagline. Only the patch of photo
+   right behind the words is blurred and tinted; the rest keeps full brightness.
+   The 50% tint (--color-bg at half opacity) keeps the white text at 3:1 or
+   better even over a pure-white sky, so it stays readable without the blur too. */
+.title-panel {
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 24px 40px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(19, 19, 19, 0.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Phones and tablets: the home banner fills one screen instead of 1500px */
+@media (max-width: 960px) {
+  .title {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+/* Shorter banner used on the History, FAQ, and Contact pages */
 .page-hero.title {
   min-height: 45vh;
   padding: 48px 20px;
@@ -51,5 +75,9 @@
 
   .page-hero.title h1 {
     font-size: 2.75rem;
+  }
+
+  .title-panel {
+    padding: 16px 20px 20px;
   }
 }

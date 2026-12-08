@@ -36,6 +36,55 @@ function startSampleCountdown() {
   startCountdown(sampleTarget, 'Next Launch: Sample Starship Mission', true);
 }
 
+// Launch Library 2 API: the live server first, then the development server
+// (no rate limit, but its data can lag behind) as a backup
+const LAUNCH_API_SERVERS = [
+  'https://ll.thespacedevs.com/2.3.0',
+  'https://lldev.thespacedevs.com/2.3.0'
+];
+const LAUNCH_CACHE_KEY = 'starship-mission-clock';
+const LAUNCH_CACHE_MINUTES = 15;
+
+async function fetchLaunchData(path) {
+  for (const server of LAUNCH_API_SERVERS) {
+    try {
+      const response = await fetch(`${server}${path}`);
+
+      if (response.ok) {
+        return await response.json();
+      }
+    } catch (error) {
+      // Network or rate-limit error: try the next server
+    }
+  }
+
+  throw new Error(`No launch server could answer ${path}`);
+}
+
+// The clock is saved for 15 minutes so moving between pages doesn't
+// re-request the API (the live server allows 15 requests per hour)
+function readLaunchCache() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(LAUNCH_CACHE_KEY));
+
+    if (cached && Date.now() - cached.savedAt < LAUNCH_CACHE_MINUTES * 60 * 1000) {
+      return cached;
+    }
+  } catch (error) {
+    // Storage unavailable (e.g. blocked by the browser): just fetch again
+  }
+
+  return null;
+}
+
+function saveLaunchCache(clock) {
+  try {
+    sessionStorage.setItem(LAUNCH_CACHE_KEY, JSON.stringify({ ...clock, savedAt: Date.now() }));
+  } catch (error) {
+    // Caching is only a speed-up, so ignore storage errors
+  }
+}
+
 async function initStarshipTimer() {
   const timerDisplay = document.getElementById('timer-display');
 
@@ -48,40 +97,36 @@ async function initStarshipTimer() {
     return;
   }
 
-  try {
-    const upcomingRes = await fetch('https://lldev.thespacedevs.com/2.3.0/launches/upcoming/?search=Starship');
+  let clock = readLaunchCache();
 
-    if (!upcomingRes.ok) {
-      throw new Error(`Upcoming launch request failed with status ${upcomingRes.status}`);
-    }
+  if (!clock) {
+    try {
+      const upcomingData = await fetchLaunchData('/launches/upcoming/?search=Starship');
+      const nextLaunch = upcomingData.results?.[0];
 
-    const upcomingData = await upcomingRes.json();
-    const nextLaunch = upcomingData.results?.[0];
+      if (nextLaunch && new Date(nextLaunch.net) > new Date()) {
+        clock = { time: nextLaunch.net, title: `Next Launch: ${nextLaunch.name}`, isCountdown: true };
+      } else {
+        const prevData = await fetchLaunchData('/launches/previous/?search=Starship');
+        const lastLaunch = prevData.results?.[0];
 
-    if (nextLaunch && new Date(nextLaunch.net) > new Date()) {
-      startCountdown(new Date(nextLaunch.net), `Next Launch: ${nextLaunch.name}`, true);
+        if (!lastLaunch) {
+          timerDisplay.textContent = 'Launch data unavailable.';
+          return;
+        }
+
+        clock = { time: lastLaunch.net, title: `Time Since Last Launch (${lastLaunch.name})`, isCountdown: false };
+      }
+
+      saveLaunchCache(clock);
+    } catch (error) {
+      console.warn('Falling back to sample launch data because the live API could not be reached:', error);
+      startSampleCountdown();
       return;
     }
-
-    const prevRes = await fetch('https://lldev.thespacedevs.com/2.3.0/launches/previous/?search=Starship');
-
-    if (!prevRes.ok) {
-      throw new Error(`Previous launch request failed with status ${prevRes.status}`);
-    }
-
-    const prevData = await prevRes.json();
-    const lastLaunch = prevData.results?.[0];
-
-    if (!lastLaunch) {
-      timerDisplay.textContent = 'Launch data unavailable.';
-      return;
-    }
-
-    startCountdown(new Date(lastLaunch.net), `Time Since Last Launch (${lastLaunch.name})`, false);
-  } catch (error) {
-    console.warn('Falling back to sample launch data because the live API could not be reached:', error);
-    startSampleCountdown();
   }
+
+  startCountdown(new Date(clock.time), clock.title, clock.isCountdown);
 }
 
 initStarshipTimer();
@@ -178,9 +223,32 @@ function followStatsUnfold(stats) {
 
 initStatsReveal();
 
-// FAQ accordion: click a question to open its answer (one open at a time)
+// FAQ accordion: click a question to open its answer (one open at a time).
+// Without JavaScript every answer simply stays visible.
 function initFaqAccordion() {
-  const items = document.querySelectorAll('.faq-accordion .faq-item');
+  const accordion = document.querySelector('.faq-accordion');
+
+  if (!accordion) {
+    return;
+  }
+
+  const items = accordion.querySelectorAll('.faq-item');
+
+  const setOpen = (item, isOpen) => {
+    item.classList.toggle('is-open', isOpen);
+    item.querySelector('.faq-toggle')?.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  // Switch on collapsing, and give every button its starting aria-expanded state
+  accordion.classList.add('faq-enhanced');
+  items.forEach((item) => setOpen(item, item.classList.contains('is-open')));
+
+  // Switch on the animations two frames later, so nothing animates while the page loads
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => accordion.classList.add('faq-animated'));
+    });
+  }
 
   items.forEach((item) => {
     const toggle = item.querySelector('.faq-toggle');
@@ -192,14 +260,10 @@ function initFaqAccordion() {
     toggle.addEventListener('click', () => {
       const willOpen = !item.classList.contains('is-open');
 
-      items.forEach((other) => {
-        other.classList.remove('is-open');
-        other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
-      });
+      items.forEach((other) => setOpen(other, false));
 
       if (willOpen) {
-        item.classList.add('is-open');
-        toggle.setAttribute('aria-expanded', 'true');
+        setOpen(item, true);
       }
     });
   });
