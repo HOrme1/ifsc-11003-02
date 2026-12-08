@@ -13,6 +13,7 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
+    flex-wrap: wrap;
 }
 
 h1 {
@@ -61,6 +62,21 @@ nav ul {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+.progressive-enhancement {
+  border: navy 14px inset;
+  background-color: navy;
+  color: #ff7b00;
+  padding: 20px;
+  margin-top: 20px;
+  
+}
+
+.progressive-enhancement .button {
+  text-decoration: none;
+  color: #ff7b00;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 10px 20px;
 }
 
 /*nav ul li a {
