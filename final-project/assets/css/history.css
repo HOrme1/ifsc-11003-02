@@ -1,0 +1,129 @@
+/* ---------- History page ---------- */
+
+.history-section {
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto 64px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.history-intro {
+  margin: 0 0 40px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.history-era {
+  margin-bottom: 48px;
+}
+
+.history-era > h2 {
+  margin: 0 0 24px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #ffffff;
+  font-family: "Science Gothic", sans-serif;
+  font-size: 1.6rem;
+}
+
+/* Vertical timeline line with a marker beside each event */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 32px;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: #ffffff;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -32px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff;
+  background: #131313;
+}
+
+.timeline-date {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Science Gothic", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #d1d5db;
+}
+
+.timeline-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.timeline-item p {
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.history-note {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #d1d5db;
+  text-align: center;
+}
+
+.history-note a {
+  color: #ffffff;
+}
+
+/* ---------- Scroll-in animation ---------- */
+/* code.js adds .history-animate, then .is-visible to each event as it scrolls
+   into view. Without JS, everything shows as normal. */
+
+.history-animate .timeline-item {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.history-animate .timeline-item::before {
+  transform: scale(0);
+  transition: transform 0.4s ease 0.15s, background-color 0.4s ease 0.15s;
+}
+
+.history-animate .timeline-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.history-animate .timeline-item.is-visible::before {
+  transform: scale(1);
+  background: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .history-era > h2 {
+    font-size: 1.35rem;
+  }
+}

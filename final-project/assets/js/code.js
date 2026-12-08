@@ -178,6 +178,63 @@ function followStatsUnfold(stats) {
 
 initStatsReveal();
 
+// FAQ accordion: click a question to open its answer (one open at a time)
+function initFaqAccordion() {
+  const items = document.querySelectorAll('.faq-accordion .faq-item');
+
+  items.forEach((item) => {
+    const toggle = item.querySelector('.faq-toggle');
+
+    if (!toggle) {
+      return;
+    }
+
+    toggle.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+
+      if (willOpen) {
+        item.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
+initFaqAccordion();
+
+// History timeline: each event slides in the first time it scrolls into view
+function initHistoryReveal() {
+  const timeline = document.querySelector('.history-section');
+
+  if (!timeline || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  timeline.classList.add('history-animate');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  timeline.querySelectorAll('.timeline-item').forEach((item) => observer.observe(item));
+}
+
+initHistoryReveal();
+
 const launchToTop = document.querySelector('.launch-to-top');
 
 if (launchToTop) {

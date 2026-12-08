@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Starship Project</title>
+    <meta name="description" content="Answers to common questions about SpaceX Starship.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/utility.css" rel="stylesheet" />
+</head>
+<body id="top">
+    <nav class="primary">
+        <div class="nav-brand">
+            <h1>CS 11003 Final Project by Hadden Orme</h1>
+            <p>Not affiliated with SpaceX or any organization; made exclusively for educational purposes.</p>
+        </div>
+        <section id="launch-timer-section" class="timer-card">
+            <h3 id="timer-title">Starship Mission Clock</h3>
+            <div id="timer-display" aria-live="polite">Loading timer...</div>
+        </section>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="faq.html" aria-current="page">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://www.youtube.com/@SpaceX">SpaceX YouTube</a></li>
+            <li><a href="https://www.spacex.com/vehicles/starship">Official Page</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="title page-hero">
+            <h1>FAQ</h1>
+            <p>Common questions about Starship</p>
+        </div>
+
+        <section class="faq-section" aria-label="Frequently asked questions">
+            <p class="faq-intro">Click a question to see the answer. Answers are current as of December 2026.</p>
+
+            <div class="faq-accordion">
+                <section class="faq-item is-open">
+                    <h2><button class="faq-toggle" type="button" id="faq-what-is-toggle" aria-expanded="true" aria-controls="faq-what-is-panel">What is Starship?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-what-is-panel" role="region" aria-labelledby="faq-what-is-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Starship is a fully reusable, two-stage rocket built by SpaceX. The first stage is the Super Heavy booster, powered by 33 Raptor engines. The second stage, also called Starship (or just &ldquo;the ship&rdquo;), has 6 Raptor engines: 3 for flying in the atmosphere and 3 vacuum versions for space.</p>
+                            <p>The current Block 3 version stands about 124 m (408 ft) tall and 9 m (30 ft) wide, making it the tallest and most powerful rocket ever flown.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-where-toggle" aria-expanded="false" aria-controls="faq-where-panel">Where does Starship launch from?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-where-panel" role="region" aria-labelledby="faq-where-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Every flight so far has launched from Starbase, SpaceX's factory and launch site at Boca Chica in South Texas, which now has two launch pads. More Starship pads are under construction in Florida at Kennedy Space Center (Launch Complex 39A) and Cape Canaveral (Space Launch Complex 37).</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-steel-toggle" aria-expanded="false" aria-controls="faq-steel-panel">Why is Starship made of stainless steel?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-steel-panel" role="region" aria-labelledby="faq-steel-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Early designs used carbon fiber, but SpaceX switched to stainless steel in late 2018. Steel is far cheaper and faster to work with, so prototypes can be built, tested, and replaced quickly.</p>
+                            <p>It also holds up well at both extremes: it gets stronger at the super-cold temperatures of the propellant, and it can survive higher temperatures during reentry than carbon fiber.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-fuel-toggle" aria-expanded="false" aria-controls="faq-fuel-panel">What fuel does Starship use?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-fuel-panel" role="region" aria-labelledby="faq-fuel-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Liquid methane and liquid oxygen, often shortened to &ldquo;methalox.&rdquo; Methane burns cleanly, which helps engines be reused without heavy cleaning.</p>
+                            <p>It was also chosen with Mars in mind: methane and oxygen can be produced on Mars from carbon dioxide in the air and water ice in the ground, so a ship could refuel there for the trip home.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-catch-toggle" aria-expanded="false" aria-controls="faq-catch-panel">How does the tower catch the rocket?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-catch-panel" role="region" aria-labelledby="faq-catch-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Instead of landing on legs, the vehicles fly back to the launch tower, nicknamed &ldquo;Mechazilla.&rdquo; Two huge arms, called the chopsticks, close around the vehicle as it hovers and hold it in place.</p>
+                            <p>The first Super Heavy booster was caught on Flight 5 in October 2024. The first ship was caught on Flight 15 in November 2026. Catching saves the weight of landing legs and puts the vehicle right back where it can be reused.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-explosions-toggle" aria-expanded="false" aria-controls="faq-explosions-panel">Why do so many test flights end in explosions?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-explosions-panel" role="region" aria-labelledby="faq-explosions-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>SpaceX develops Starship with a &ldquo;test, fail, fix, fly again&rdquo; approach. Instead of spending years perfecting a design on paper, it builds many vehicles quickly and flies them to see what breaks.</p>
+                            <p>Losing a test vehicle is expensive, but each failure gives real flight data that would be hard to get any other way. The <a href="history.html">History</a> page shows how each flight built on the last.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-orbit-toggle" aria-expanded="false" aria-controls="faq-orbit-panel">Has Starship reached orbit?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-orbit-panel" role="region" aria-labelledby="faq-orbit-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Yes. On Flight 14 in September 2026, Starship reached Earth orbit for the first time and deployed 26 Starlink satellites, its first operational payload. Earlier test flights went to space on a suborbital path that brought the ship down in the Indian Ocean.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-moon-toggle" aria-expanded="false" aria-controls="faq-moon-panel">Will Starship land astronauts on the Moon?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-moon-panel" role="region" aria-labelledby="faq-moon-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>That is the plan. In April 2021, NASA chose a version of Starship as the lunar lander for its Artemis program.</p>
+                            <p>In February 2026 NASA restructured Artemis: Artemis III is now planned as a crewed test in Earth orbit in 2027, and the first Starship Moon landing is targeted for Artemis IV in 2028.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-refuel-toggle" aria-expanded="false" aria-controls="faq-refuel-panel">Why does Starship need to refuel in orbit?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-refuel-panel" role="region" aria-labelledby="faq-refuel-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Reaching the Moon or Mars takes more propellant than Starship has left after climbing to orbit. The plan is to launch several &ldquo;tanker&rdquo; Starships that transfer their propellant to a ship waiting in orbit, filling it back up before it heads out.</p>
+                            <p>Estimates for a Moon mission range from about 4 to more than 20 tanker flights. Flight 3 tested moving propellant between tanks inside one ship. The first transfer between two ships is targeted for early 2027.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-crew-toggle" aria-expanded="false" aria-controls="faq-crew-panel">Has anyone flown on Starship?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-crew-panel" role="region" aria-labelledby="faq-crew-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>Not yet. Every flight so far has been uncrewed. Starship is designed to carry people eventually, but it has to prove it is reliable first.</p>
+                        </div>
+                    </div></div>
+                </section>
+
+                <section class="faq-item">
+                    <h2><button class="faq-toggle" type="button" id="faq-affiliated-toggle" aria-expanded="false" aria-controls="faq-affiliated-panel">Is this site affiliated with SpaceX?<span class="faq-icon" aria-hidden="true"></span></button></h2>
+                    <div class="faq-panel" id="faq-affiliated-panel" role="region" aria-labelledby="faq-affiliated-toggle"><div class="faq-panel-inner">
+                        <div class="faq-answer">
+                            <p>No. This is a fan site built as a final project for CS 11003 and is not affiliated with SpaceX, NASA, or any other organization. For official information, visit <a href="https://www.spacex.com/vehicles/starship">SpaceX's Starship page</a>.</p>
+                        </div>
+                    </div></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Starship Project</strong>
+            <p>Built for CS 11003 Final Project</p>
+            <p>&copy; 2026 Hadden Orme. Site text and code all rights reserved; photos are licensed separately.</p>
+            <p>Not affiliated with SpaceX or any organization.</p>
+        </div>
+        <div class="photo-credits">
+            <strong>Photo Credits</strong>
+            <p>"<a href="https://www.flickr.com/photos/spacex/52822624215/">Starship Test Flight Mission</a>" by <a href="https://www.flickr.com/photos/spacex/">Official SpaceX Photos</a> is licensed under <a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>. Cropped for use as the page background.</p>
+        </div>
+    </footer>
+
+    <button class="launch-to-top" type="button" aria-label="Launch back to top">
+        <span class="launch-scene" aria-hidden="true">
+            <span class="launch-pad">
+                <img class="mechazilla-image" src="assets/img/mechazilla-tower.png" alt="" />
+                <img class="mechazilla-extender" src="assets/img/mechazilla-extender.png" alt="" />
+                <img class="mechazilla-image mechazilla-arms" src="assets/img/mechazilla-arms.png" alt="" />
+                <img class="deluge-mount" src="assets/img/water-deluge-system-mount.png" alt="" />
+            </span>
+            <span class="launch-vehicle launch-starship">
+                <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
+                <img class="starship-image" src="assets/img/starship-stacked.png" alt="" />
+            </span>
+            <span class="launch-vehicle landing-booster">
+                <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
+                <img class="starship-image" src="assets/img/superheavy.png" alt="" />
+            </span>
+            <span class="launch-vehicle landing-ship">
+                <span class="reentry-glow"></span>
+                <span class="engine-flame"><span class="flame-glow"></span><span class="flame-plume"></span><span class="flame-core"></span></span>
+                <img class="starship-image" src="assets/img/starship.png" alt="" />
+            </span>
+            <span class="launch-ground"></span>
+            <span class="pad-effects"></span>
+        </span>
+    </button>
+
+    <div class="launch-sky" aria-hidden="true">
+        <div class="cloud-deck cloud-deck-back"></div>
+        <div class="cloud-deck cloud-deck-front"></div>
+        <div class="cloud-glow"></div>
+    </div>
+
+    <script src="assets/js/code.js"></script>
+</body>
+</html>

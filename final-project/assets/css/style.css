@@ -4,6 +4,8 @@
 @import url("timer.css");
 @import url("stats.css");
 @import url("footer.css");
+@import url("history.css");
+@import url("faq.css");
 
 .contact-hero.title {
   min-height: 45vh;

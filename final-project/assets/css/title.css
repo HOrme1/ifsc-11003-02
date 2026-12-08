@@ -34,8 +34,22 @@
   margin: 0;
 }
 
+/* Shorter banner used on the History and FAQ pages */
+.page-hero.title {
+  min-height: 45vh;
+  padding: 48px 20px;
+}
+
+.page-hero.title h1 {
+  font-size: 3.5rem;
+}
+
 @media (max-width: 600px) {
   .title h1 {
     font-size: 3.5rem;
+  }
+
+  .page-hero.title h1 {
+    font-size: 2.75rem;
   }
 }

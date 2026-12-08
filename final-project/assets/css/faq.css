@@ -1,0 +1,150 @@
+/* ---------- FAQ page ---------- */
+/* Uses the original click-to-open accordion animation from the stats section */
+
+.faq-section {
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto 64px;
+  font-family: "Science Gothic", sans-serif;
+}
+
+.faq-intro {
+  margin: 0 0 32px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.faq-accordion {
+  display: grid;
+  gap: 20px;
+}
+
+.faq-item h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.faq-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, padding 0.3s;
+}
+
+.faq-toggle:hover,
+.faq-toggle:focus-visible {
+  background: #ffffff;
+  color: #131313;
+  padding-left: 12px;
+  outline: none;
+}
+
+/* Plus icon that rotates into a minus when open */
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transition: transform 0.4s ease;
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq-item.is-open .faq-icon::before,
+.faq-item.is-open .faq-icon::after {
+  transform: rotate(180deg);
+}
+
+/* Height animation: grid rows transition from 0fr to 1fr */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-answer {
+  padding: 16px 4px 4px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.faq-answer p {
+  margin: 0 0 12px;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer a {
+  color: #ffffff;
+  text-underline-offset: 2px;
+}
+
+/* Paragraphs slide in one after another when an answer opens */
+.faq-answer > * {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.faq-item.is-open .faq-answer > * {
+  opacity: 1;
+  transform: none;
+}
+
+.faq-item.is-open .faq-answer > :nth-child(1) { transition-delay: 0.10s; }
+.faq-item.is-open .faq-answer > :nth-child(2) { transition-delay: 0.16s; }
+.faq-item.is-open .faq-answer > :nth-child(3) { transition-delay: 0.22s; }
+.faq-item.is-open .faq-answer > :nth-child(4) { transition-delay: 0.28s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel,
+  .faq-answer > *,
+  .faq-icon::before,
+  .faq-icon::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .faq-item h2 {
+    font-size: 1.15rem;
+  }
+}
