@@ -1,0 +1,259 @@
+/* ---------- Layout ---------- */
+/* Two stats columns at their original size ((1200px - 32px gap) / 2 = 584px each),
+   plus an image column that takes up whatever width is left on the right */
+
+.starship-stats {
+  margin: 20px 32px 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 584px) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  background: #131313;
+  font-family: "Science Gothic", sans-serif;
+}
+
+.starship-stats > h1 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.stats-cell h2 {
+  position: relative;
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 1.35rem;
+  padding-bottom: 8px;
+}
+
+/* Heading underline (a pseudo-element so it can be drawn in) */
+.stats-cell h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #ffffff;
+  transform-origin: left;
+}
+
+.stats-divider {
+  grid-column: 1 / 3;
+  width: 100%;
+  height: 3px;
+  background: #ffffff;
+  transform-origin: left;
+}
+
+.stats-cell table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #131313;
+}
+
+.starship-stats th,
+.starship-stats td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #ffffff;
+  text-align: left;
+}
+
+.starship-stats thead th {
+  background: #131313;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.starship-stats tbody th {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.starship-stats tbody td {
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.starship-stats tbody tr:last-child th,
+.starship-stats tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.starship-stats tbody tr:hover {
+  background: #ffffff;
+}
+
+.starship-stats tbody tr:hover th,
+.starship-stats tbody tr:hover td {
+  color: #000000;
+}
+
+/* ---------- Placeholder image ---------- */
+
+/* Spans both rows of tables and stretches to match their height */
+.stats-figure {
+  grid-column: 3;
+  grid-row: 2 / 5;
+  align-self: stretch;
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #1d1d1e;
+}
+
+/* Any image dropped in fills the frame and crops to fit, without stretching */
+.stats-figure img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Small photo credit overlaid on the bottom of the image */
+.stats-figure figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 4px 10px;
+  background: rgba(19, 19, 19, 0.75);
+  color: #f3f4f6;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.75rem;
+}
+
+.stats-figure figcaption a {
+  color: inherit;
+}
+
+/* ---------- Scroll-in accordion animation ---------- */
+/* code.js adds .stats-animate (start state) and then .is-visible when the
+   section scrolls into view. Without JS, everything simply shows as normal. */
+
+.stats-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.stats-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Start state: cells hidden, underlines undrawn, tables folded shut */
+.stats-animate .stats-cell {
+  --delay: 0s;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease var(--delay), transform 0.5s ease var(--delay);
+}
+
+.stats-animate .stats-cell h2::after {
+  transform: scaleX(0);
+  transition: transform 0.5s ease calc(var(--delay) + 0.1s);
+}
+
+.stats-animate .stats-panel {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--delay) + 0.3s);
+}
+
+.stats-animate .stats-panel tbody tr {
+  --row-delay: 0s;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.35s ease calc(var(--delay) + 0.45s + var(--row-delay)),
+    transform 0.35s ease calc(var(--delay) + 0.45s + var(--row-delay)),
+    background-color 0.2s;
+}
+
+.stats-animate .stats-divider {
+  transform: scaleX(0);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.35s;
+}
+
+.stats-animate .stats-figure {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 0.4s ease 0.2s, clip-path 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+/* Stagger: each table starts a little after the previous one */
+.stats-animate .stats-cell:nth-of-type(2) { --delay: 0.15s; }
+.stats-animate .stats-cell:nth-of-type(3) { --delay: 0.45s; }
+.stats-animate .stats-cell:nth-of-type(4) { --delay: 0.6s; }
+
+.stats-animate .stats-panel tbody tr:nth-child(2) { --row-delay: 0.07s; }
+.stats-animate .stats-panel tbody tr:nth-child(3) { --row-delay: 0.14s; }
+.stats-animate .stats-panel tbody tr:nth-child(4) { --row-delay: 0.21s; }
+.stats-animate .stats-panel tbody tr:nth-child(5) { --row-delay: 0.28s; }
+
+/* End state: everything unfolds into its normal position */
+.stats-animate.is-visible .stats-cell {
+  opacity: 1;
+  transform: none;
+}
+
+.stats-animate.is-visible .stats-cell h2::after,
+.stats-animate.is-visible .stats-divider {
+  transform: scaleX(1);
+}
+
+.stats-animate.is-visible .stats-panel {
+  grid-template-rows: 1fr;
+}
+
+.stats-animate.is-visible .stats-panel tbody tr {
+  opacity: 1;
+  transform: none;
+}
+
+.stats-animate.is-visible .stats-figure {
+  opacity: 1;
+  clip-path: inset(0);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Not enough room beside the tables: original layout, image moves below the 2x2 grid */
+@media (max-width: 1600px) {
+  .starship-stats {
+    width: min(1200px, calc(100% - 32px));
+    margin: 20px 0 48px 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-figure {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Phone: single column */
+@media (max-width: 700px) {
+  .starship-stats {
+    width: calc(100% - 20px);
+    margin: 20px 10px 48px;
+    grid-template-columns: 1fr;
+  }
+
+  .starship-stats th,
+  .starship-stats td {
+    padding: 12px;
+  }
+
+  .stats-divider {
+    grid-column: 1;
+  }
+
+  .stats-figure {
+    aspect-ratio: 4 / 3;
+  }
+}
